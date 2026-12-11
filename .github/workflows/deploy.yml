@@ -9,7 +9,7 @@ jobs:
   build-and-push:
     runs-on: ubuntu-latest
 
-  steps:
+    steps:
     - name: Checkout repository
       uses: actions/checkout@v4
 
@@ -26,7 +26,7 @@ jobs:
       uses: docker/build-push-action@v6
       with:
        context: .
-      push: true
-      tags: |
+       push: true
+       tags: |
          ${{ secrets.DOCKER_USERNAME }}/my-app:latest
          ${{ secrets.DOCKER_USERNAME }}/my-app:${{ github.sha }}
